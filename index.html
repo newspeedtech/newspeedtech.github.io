@@ -4,10 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cloud Security Enthusiast">
-    <meta name="robots">
-    <meta charset="utf-8">
     <title>All about Marlo Turner</title>
     <link rel="stylesheet" href="stylesheet.css">
+    <style>
+        .alert-box {
+            cursor: pointer;
+            padding: 1rem;
+            border: 1px solid #38bdf8;
+            border-radius: 6px;
+            margin-top: 1.5rem;
+            transition: background-color 0.2s ease;
+        }
+        .alert-box:hover {
+            background-color: rgba(56, 189, 248, 0.08);
+        }
+        .alert-header {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .alert-detail {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .hint {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
 </head>
 <body>
     <h1>Marlo Turner <a href="https://www.linkedin.com/in/someone/" target="_blank" rel="noopener noreferrer">LinkedIn</a></h1>
@@ -17,9 +42,55 @@
     <div class="image-container">
         <img src="security-overview.png" alt="CloudSec">
     </div>
-    <div class="alert-box">
-        Quantum Computing is coming!
+
+    <div class="alert-box" id="quantumBox" role="button" tabindex="0">
+        <div class="alert-header">
+            <span id="alertTitle">Quantum Computing is coming!</span>
+            <span class="hint" id="alertHint">[Click to inspect threat]</span>
+        </div>
+        <p class="alert-detail" id="alertDetail" hidden></p>
     </div>
-    
+
+    <script>
+        const states = [
+            {
+                title: "Quantum Computing is coming!",
+                hint: "[Click to inspect threat]",
+                detail: ""
+            },
+            {
+                title: "The Risk: Harvest Now, Decrypt Later",
+                hint: "[Click for defense]",
+                detail: "Encrypted cloud traffic captured today using RSA or ECC can be stored and broken once fault-tolerant quantum systems arrive."
+            },
+            {
+                title: "The Fix: Cloud Crypto-Agility & PQC",
+                hint: "[Click to reset]",
+                detail: "Inventory TLS certificates and KMS keys now, and start testing NIST post-quantum algorithms like ML-KEM."
+            }
+        ];
+
+        let current = 0;
+        const box = document.getElementById("quantumBox");
+        const title = document.getElementById("alertTitle");
+        const hint = document.getElementById("alertHint");
+        const detail = document.getElementById("alertDetail");
+
+        function cycleAlert() {
+            current = (current + 1) % states.length;
+            title.textContent = states[current].title;
+            hint.textContent = states[current].hint;
+            detail.textContent = states[current].detail;
+            detail.hidden = !states[current].detail;
+        }
+
+        box.addEventListener("click", cycleAlert);
+        box.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                cycleAlert();
+            }
+        });
+    </script>
 </body>
 </html>
